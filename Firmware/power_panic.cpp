@@ -290,6 +290,7 @@ static void uvlo_tiny() {
 }
 
 void setup_uvlo_interrupt() {
+    return;
     DDRE &= ~(1 << 4); //input pin
     PORTE &= ~(1 << 4); //no internal pull-up
 
@@ -309,6 +310,7 @@ void setup_uvlo_interrupt() {
 }
 
 ISR(INT4_vect) {
+    return;
     EIMSK &= ~(1 << 4); //disable INT4 interrupt to make sure that this code will be executed just once
     SERIAL_ECHOLNRPGM(MSG_INT4);
     if (eeprom_read_byte((uint8_t*)EEPROM_UVLO) == PowerPanic::NO_PENDING_RECOVERY)
